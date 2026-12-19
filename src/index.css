@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -9,45 +10,22 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #a4cdc3;
-    color: #151918;
+    background-color: #ecece8;
+    color: #0a0a0a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-}
 
-@keyframes marquee-left {
-  0% {
-    transform: translate3d(0%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
+  ::selection {
+    background-color: #0a0a0a;
+    color: #ecece8;
   }
 }
 
-@keyframes marquee-right {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0%, 0, 0);
-  }
-}
-
-@keyframes float-gentle {
-  0%,
-  100% {
-    transform: translate3d(0, 0px, 0);
-  }
-  50% {
-    transform: translate3d(0, -4px, 0);
-  }
-}
-
-@keyframes reveal-up {
+@keyframes poster-reveal {
   0% {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   100% {
     opacity: 1;
@@ -55,41 +33,27 @@
   }
 }
 
-.animate-marquee-left {
-  animation: marquee-left 48s linear infinite;
+@keyframes step-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.78;
+  }
 }
 
-.animate-marquee-right {
-  animation: marquee-right 54s linear infinite;
+.animate-poster-reveal {
+  animation: poster-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.animate-marquee-left-slow {
-  animation: marquee-left 64s linear infinite;
-}
-
-.marquee-track:hover .animate-marquee-left,
-.marquee-track:hover .animate-marquee-right,
-.marquee-track:hover .animate-marquee-left-slow,
-.marquee-paused .animate-marquee-left,
-.marquee-paused .animate-marquee-right,
-.marquee-paused .animate-marquee-left-slow {
-  animation-play-state: paused;
-}
-
-.animate-reveal-up {
-  animation: reveal-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-float-gentle {
-  animation: float-gentle 4s ease-in-out infinite;
+.animate-step-pulse {
+  animation: step-pulse 4.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee-left,
-  .animate-marquee-right,
-  .animate-marquee-left-slow,
-  .animate-float-gentle,
-  .animate-reveal-up {
+  .animate-poster-reveal,
+  .animate-step-pulse {
     animation: none !important;
   }
 }

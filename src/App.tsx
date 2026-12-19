@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { LandingEyeOpener } from "./components/LandingEyeOpener";
-import { ExplorerStage } from "./components/ExplorerStage";
+import { LandingPoster } from "./components/LandingPoster";
+import { ExplorerPoster } from "./components/ExplorerPoster";
 
 export default function App() {
   const [view, setView] = useState<"landing" | "explore">("landing");
 
   return (
-    <main className="min-h-screen w-full bg-[#A4CDC3]">
+    <main className="min-h-screen w-full bg-[#ECECE8] text-[#0A0A0A]">
       {view === "landing" ? (
-        <LandingEyeOpener onExplore={() => setView("explore")} />
+        <LandingPoster onExplore={() => setView("explore")} />
       ) : (
-        <ExplorerStage onBackToLanding={() => setView("landing")} />
+        <ExplorerPoster onBackToLanding={() => setView("landing")} />
       )}
     </main>
   );
