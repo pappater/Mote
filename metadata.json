@@ -1,0 +1,6 @@
+{
+  "name": "Mote",
+  "description": "An interactive eye-opener for UI developers learning Java: click any word, object, or letter to discover its State (fields) and Functionality (methods).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
