@@ -123,18 +123,33 @@ export function ExplorerPoster({ onBackToLanding }: ExplorerPosterProps) {
   const autocompleteHits = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q || (selected && selected.displayName.toLowerCase() === q)) return [];
-    const starts = lexicon.filter((w) => w.toLowerCase().startsWith(q));
-    if (starts.length >= 5) return starts.slice(0, 5);
-    const contains = lexicon.filter(
-      (w) => !w.toLowerCase().startsWith(q) && w.toLowerCase().includes(q)
-    );
+    const starts: string[] = [];
+    const contains: string[] = [];
+    for (let i = 0; i < lexicon.length; i++) {
+      const w = lexicon[i];
+      const lw = w.toLowerCase();
+      if (lw.startsWith(q)) {
+        starts.push(w);
+        if (starts.length >= 5) return starts;
+      } else if (contains.length < 5 && lw.includes(q)) {
+        contains.push(w);
+      }
+    }
     return [...starts, ...contains].slice(0, 5);
   }, [lexicon, searchQuery, selected]);
 
   const filteredLexicon = useMemo(() => {
     const q = indexFilter.trim().toLowerCase();
     if (!q) return lexicon.slice(0, 160);
-    return lexicon.filter((w) => w.toLowerCase().includes(q)).slice(0, 160);
+    const matches: string[] = [];
+    for (let i = 0; i < lexicon.length; i++) {
+      const w = lexicon[i];
+      if (w.toLowerCase().includes(q)) {
+        matches.push(w);
+        if (matches.length >= 160) break;
+      }
+    }
+    return matches;
   }, [lexicon, indexFilter]);
 
   const javaCode = useMemo(() => {
@@ -164,16 +179,6 @@ export function ExplorerPoster({ onBackToLanding }: ExplorerPosterProps) {
 
   return (
     <div className="relative min-h-screen lg:h-screen lg:overflow-hidden bg-[#ECECE8] text-[#0A0A0A] flex flex-col">
-      {/* Subtle monochrome pixel bar strictly along the top edge — zero overlap with content */}
-      <div
-        aria-hidden="true"
-        className="w-full h-1.5 shrink-0"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(90deg, #0A0A0A 0px, #0A0A0A 12px, #ECECE8 12px, #ECECE8 18px, #0A0A0A 18px, #0A0A0A 22px, #ECECE8 22px, #ECECE8 32px)",
-        }}
-      />
-
       {/* UPPER ~68% CLEAR, UNOBSTRUCTED, BIG-TYPE EDITORIAL CANVAS */}
       <div className="relative z-10 flex-1 min-h-0 overflow-y-auto bg-[#ECECE8]">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-16 pt-6 sm:pt-7 pb-6 min-h-full flex flex-col">
@@ -211,7 +216,7 @@ export function ExplorerPoster({ onBackToLanding }: ExplorerPosterProps) {
                       key={hit}
                       type="button"
                       onClick={() => void inspectToken(hit)}
-                      className="w-full text-left px-3 py-2 font-mono text-xs hover:bg-[#ECECE8] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+                      className="w-full text-left px-3 py-2 font-mono text-xs capitalize hover:bg-[#ECECE8] hover:text-[#0A0A0A] transition-colors cursor-pointer"
                     >
                       {hit}
                     </button>
@@ -481,7 +486,7 @@ export function ExplorerPoster({ onBackToLanding }: ExplorerPosterProps) {
                   key={word}
                   type="button"
                   onClick={() => void inspectToken(word)}
-                  className="text-left py-1.5 px-1.5 text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#ECECE8] transition-colors cursor-pointer truncate"
+                  className="text-left py-1.5 px-1.5 capitalize text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#ECECE8] transition-colors cursor-pointer truncate"
                 >
                   {word}
                 </button>

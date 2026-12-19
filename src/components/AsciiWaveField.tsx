@@ -51,7 +51,8 @@ export function AsciiWaveField({ lexicon, onSelectToken }: AsciiWaveFieldProps) 
     const pickWord = () => {
       const list = lexiconRef.current;
       if (!list.length) return "Java";
-      return list[Math.floor(Math.random() * list.length)];
+      const poolSize = list.length > 12000 && Math.random() < 0.55 ? 12000 : list.length;
+      return list[Math.floor(Math.random() * poolSize)];
     };
 
     const seedWords = () => {

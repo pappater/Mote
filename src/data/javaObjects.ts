@@ -992,30 +992,33 @@ export function synthesizeLocalBlueprint(rawWord: string): JavaObjectBlueprint {
   };
 }
 
-let cachedLexicon10k: string[] | null = null;
+let cachedLexiconMax: string[] | null = null;
 
 export async function loadLexicon10k(): Promise<string[]> {
-  if (cachedLexicon10k) return cachedLexicon10k;
+  if (cachedLexiconMax) return cachedLexiconMax;
   try {
-    const res = await fetch("./data/words-10k.json");
+    const res = await fetch("./data/words-max.txt");
     if (!res.ok) throw new Error("Failed to fetch lexicon");
-    const list = (await res.json()) as string[];
-    if (Array.isArray(list) && list.length > 0) {
-      // Merge curated names first so flagship objects + 10k words are all searchable
-      const merged = Array.from(
-        new Set([
-          ...CURATED_OBJECTS.map((o) => o.displayName),
-          ...list.map((w) => w.charAt(0).toUpperCase() + w.slice(1)),
-        ])
-      );
-      cachedLexicon10k = merged;
-      return merged;
+    const rawText = await res.text();
+    const lines = rawText.split("\n").filter((w) => w.length >= 2);
+    if (lines.length > 0) {
+      const curatedNames = CURATED_OBJECTS.map((o) => o.displayName);
+      const curatedLower = new Set(curatedNames.map((n) => n.toLowerCase()));
+      const extra: string[] = [];
+      for (let i = 0; i < lines.length; i++) {
+        const w = lines[i];
+        if (!curatedLower.has(w)) {
+          extra.push(w);
+        }
+      }
+      cachedLexiconMax = [...curatedNames, ...extra];
+      return cachedLexiconMax;
     }
   } catch {
-    // Fallback to curated list if static json fetch fails
+    // Fallback to curated list if static fetch fails
   }
   const fallback = CURATED_OBJECTS.map((o) => o.displayName);
-  cachedLexicon10k = fallback;
+  cachedLexiconMax = fallback;
   return fallback;
 }
 
